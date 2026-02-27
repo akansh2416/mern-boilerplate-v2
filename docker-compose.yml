@@ -1,0 +1,51 @@
+services:
+  client:
+     build: client
+     container_name: v2_frontend
+     ports:
+       - "5173:80"
+     networks:
+       - mern-network
+     depends_on:
+       - server
+ #    environment:
+ #     - VITE_API_URL=http://server:8080      
+  server:
+     build: server
+     container_name: v2_backend
+     ports:
+       - "8080:8080"
+     networks: 
+       - mern-network
+     environment:
+       - MONGO_URI=mongodb://mongo:27017/mydatabase
+       - CLIENT_URL=http://localhost:5173
+     depends_on:
+       - mongo
+  mongo:
+     image: mongo:latest
+     ports: 
+       - "27017:27017"
+     networks:
+       - mern-network
+     volumes: 
+       - mongo-data:/data/db
+networks:
+  mern-network:
+     driver: bridge
+volumes:
+  mongo-data:
+    driver: local   
+
+
+
+
+
+
+
+
+
+
+
+
+
